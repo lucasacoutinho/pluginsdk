@@ -8,9 +8,9 @@ on:
       runner:
         description: Runner for this verification
         type: choice
-        default: ubuntu-24.04
+        default: ubuntu-26.04
         options:
-          - ubuntu-24.04
+          - ubuntu-26.04
           - pluginsdk-ephemeral
 
 permissions:
@@ -18,13 +18,13 @@ permissions:
 
 jobs:
   check:
-    runs-on: ${{ inputs.runner || 'ubuntu-24.04' }}
+    runs-on: ${{ inputs.runner || 'ubuntu-26.04' }}
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
           cache: npm
 
       - run: npm ci
